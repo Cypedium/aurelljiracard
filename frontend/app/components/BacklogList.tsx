@@ -14,7 +14,7 @@ import { canDeleteCard, canEditCard } from '../utils/session';
 import { useSession } from '../hooks/useSession';
 import { useFeatures } from '../hooks/useFeatures';
 import { useBoards } from '../hooks/useBoards';
-import { CARD_ACTION_CLASS, TABLE_CELL_CLASS as TD_CLASS, TABLE_HEAD_CLASS as TH_CLASS, TABLE_THEAD_CLASS, TABLE_ROW_CLASS, TABLE_WRAPPER_CLASS } from '../utils/styles';
+import { TABLE_ACTION_CLASS, TABLE_CELL_CLASS as TD_CLASS, TABLE_HEAD_CLASS as TH_CLASS, TABLE_THEAD_CLASS, TABLE_ROW_CLASS, TABLE_WRAPPER_CLASS } from '../utils/styles';
 import IssueTypeIcon from './IssueTypeIcon';
 import TableSkeleton from './TableSkeleton';
 import MoveToBoardDialog from './MoveToBoardDialog';
@@ -126,9 +126,7 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
               <th scope="col" className={`${TH_CLASS} text-center`}>{t('Story points')}</th>
               <th scope="col" className={`${TH_CLASS} max-[480px]:hidden`}>{t('Created')}</th>
               <th scope="col" className={`${TH_CLASS} text-center max-[480px]:hidden`}>{t('Reporter')}</th>
-              <th scope="col" className={TH_CLASS}>
-                <span className="sr-only">{t('Actions')}</span>
-              </th>
+              <th scope="col" className={`${TH_CLASS} text-right`}>{t('Actions')}</th>
             </tr>
           </thead>
           <tbody>
@@ -159,14 +157,14 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
                 </td>
                 <td className={`${TD_CLASS} text-right`}>
                   <div className="flex items-center justify-end gap-1">
-                    {/* Edit and delete on your own cards, or all of them for the admin (shown on hover, as on the board) */}
+                    {/* Edit and delete on your own cards, or all of them for the admin (always shown, only to those allowed) */}
                     {canEditCard(card) && isOn('editCard') && (
-                      <button className={CARD_ACTION_CLASS} aria-label={t('Edit card')} title={t('Edit')} onClick={() => setEditingCard(card)}>
+                      <button className={TABLE_ACTION_CLASS} aria-label={t('Edit card')} title={t('Edit')} onClick={() => setEditingCard(card)}>
                         <PencilIcon className="size-4" aria-hidden />
                       </button>
                     )}
                     {canDeleteCard(card, userName, admin) && isOn('deleteCard') && (
-                      <button className={CARD_ACTION_CLASS} aria-label={t('Delete card')} title={t('Delete')} onClick={() => setDeletingCard(card)}>
+                      <button className={TABLE_ACTION_CLASS} aria-label={t('Delete card')} title={t('Delete')} onClick={() => setDeletingCard(card)}>
                         <TrashIcon className="size-4" aria-hidden />
                       </button>
                     )}
