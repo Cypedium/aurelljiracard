@@ -30,7 +30,7 @@ type Options = {
 export function useColumnActions({ boardId, headers, setHeaders, userLayout, persistLayout }: Options) {
   // The column whose header is being edited
   const [renamingKey, setRenamingKey] = useState<CardStatus | null>(null);
-  // The "Add new column" form is open
+  // The "Create column" dialog is open
   const [addingList, setAddingList] = useState(false);
   // The "Delete column" dialog is open
   const [deletingList, setDeletingList] = useState(false);
@@ -74,16 +74,14 @@ export function useColumnActions({ boardId, headers, setHeaders, userLayout, per
     }
   };
 
-  // A new list at the end of the board. An empty name closes the form
+  // A new list at the end of the board; the dialog stays open on an error
   const addList = async (title: string) => {
-    if (!title.trim()) {
-      setAddingList(false);
-      return;
-    }
+    if (!title.trim()) return;
     try {
       const res = await createColumn(boardId, { title: title.trim() });
       setHeaders((prev) => normalizeColumns([...prev, res.data]));
       setAddingList(false);
+      toast.success(t("List {title} added.", { title: res.data.title }));
     } catch (err) {
       reportError("Error adding list", err, msg("Could not add the list."));
     }

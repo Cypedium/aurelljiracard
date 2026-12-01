@@ -14,7 +14,7 @@ type Options = {
 };
 
 // The navbar's buttons for the board: "Create card" (a new card in the first list) and, for the admin,
-// "Create column" (the form at the end of the board) and "Delete column" (the dialog where an empty list is picked)
+// "Create column" (the dialog where a new list is named) and "Delete column" (the dialog where an empty list is picked)
 export function useBoardActionHandlers({ admin, firstListKey, setCreatingIn, setAddingList, setDeletingList }: Options) {
   useEffect(
     () => onBoardAction(BOARD_ACTIONS.createCard, () => setCreatingIn(firstListKey)),
