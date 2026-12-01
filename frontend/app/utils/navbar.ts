@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import { PencilSquareIcon, PlusIcon, ShareIcon, TrashIcon, UserGroupIcon } from "@heroicons/react/24/outline";
+import { ArrowUpTrayIcon, PencilSquareIcon, PlusIcon, ShareIcon, TrashIcon, UserGroupIcon } from "@heroicons/react/24/outline";
 import { BOARD_ACTIONS, type BoardAction } from "./boardActions";
 import { BOARD_ACTION_FEATURES, type FeatureKey } from "./features";
 import { msg } from "./i18n";
@@ -29,6 +29,7 @@ export const navSubActions = ({ pathname, loggedIn, boardAdmin, hasBoard, isOn }
 
   const actions: SubAction[] = [];
   if (onBoard || onBacklog) actions.push({ label: msg("Create card"), action: BOARD_ACTIONS.createCard, Icon: PencilSquareIcon });
+  if (onBacklog) actions.push({ label: msg("Move to board"), action: BOARD_ACTIONS.moveToBoard, Icon: ArrowUpTrayIcon });
   if (onBoard && boardAdmin) {
     actions.push({ label: msg("Create column"), action: BOARD_ACTIONS.createColumn, Icon: PlusIcon });
     actions.push({ label: msg("Delete column"), action: BOARD_ACTIONS.deleteColumn, Icon: TrashIcon });

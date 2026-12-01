@@ -1,10 +1,11 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { PencilIcon, TrashIcon } from '@heroicons/react/16/solid';
 import { deleteCard, getCards, updateCardStatus, type Card } from '../api/endpoints';
 import { CardFormDialog, DeleteCardDialog } from '../cards/board/CardDialogs';
 import { reportError } from '../utils/apiError';
+import { BOARD_ACTIONS, onBoardAction } from '../utils/boardActions';
 import Avatar from './Avatar';
 import { backlogCards } from '../utils/backlog';
 import { DEFAULT_HEADERS } from '../utils/boardLayout';
@@ -16,7 +17,7 @@ import { useBoards } from '../hooks/useBoards';
 import { CARD_ACTION_CLASS, TABLE_CELL_CLASS as TD_CLASS, TABLE_HEAD_CLASS as TH_CLASS, TABLE_THEAD_CLASS, TABLE_ROW_CLASS, TABLE_WRAPPER_CLASS } from '../utils/styles';
 import IssueTypeIcon from './IssueTypeIcon';
 import TableSkeleton from './TableSkeleton';
-import { Button } from './ui/button';
+import MoveToBoardDialog from './MoveToBoardDialog';
 import { toPlainLine, toPlainText } from '../utils/summaryFormat';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLoad } from '../hooks/useLoad';
@@ -38,6 +39,9 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
   // The same edit and delete dialogs as on the board
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [deletingCard, setDeletingCard] = useState<Card | null>(null);
+  // The navbar's "Move to board" opens the dialog where a card is picked
+  const [pickingCard, setPickingCard] = useState(false);
+  useEffect(() => onBoardAction(BOARD_ACTIONS.moveToBoard, () => setPickingCard(true)), []);
   const { username: userName } = useSession();
   // The selected board's backlog; the board's admin may edit and delete every card
   const { current, boardAdmin: admin } = useBoards();
@@ -62,6 +66,7 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
     try {
       const res = await updateCardStatus(boardId, card._id, TARGET_STATUS);
       setCards((prev) => prev?.filter((c) => c._id !== card._id) ?? null);
+      setPickingCard(false);
       toast.success(t('{key} moved to the board and assigned to you.', { key: card.productId }));
       onMoved?.(res.data);
     } catch (err) {
@@ -87,10 +92,25 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
     }
   };
 
+  const moveDialog = (
+    <MoveToBoardDialog
+      open={pickingCard}
+      cards={cards ?? []}
+      movingId={movingId}
+      onClose={() => setPickingCard(false)}
+      onConfirm={moveToBoard}
+    />
+  );
+
   if (cards === null) return <TableSkeleton />;
 
   if (cards.length === 0) {
-    return <p className="rounded-lg bg-white p-6 text-center text-sm text-jira-secondary">{t('The backlog is empty.')}</p>;
+    return (
+      <>
+        <p className="rounded-lg bg-white p-6 text-center text-sm text-jira-secondary">{t('The backlog is empty.')}</p>
+        {moveDialog}
+      </>
+    );
   }
 
   // Mobile: Created and Reporter are hidden so the table fits
@@ -150,11 +170,6 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
                         <TrashIcon className="size-4" aria-hidden />
                       </button>
                     )}
-                    {isOn('editCard') && (
-                      <Button size="sm" disabled={movingId === card._id} onClick={() => moveToBoard(card)}>
-                        {t('Move to board')}
-                      </Button>
-                    )}
                   </div>
                 </td>
               </tr>
@@ -171,6 +186,7 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
         onClose={() => setEditingCard(null)}
       />
       <DeleteCardDialog card={deletingCard} onClose={() => setDeletingCard(null)} onConfirm={removeCard} />
+      {moveDialog}
     </>
   );
 }

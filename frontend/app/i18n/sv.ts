@@ -185,6 +185,8 @@ export const SV: Record<string, string> = {
   "Actions": "Åtgärder",
   "Created by {username}": "Skapad av {username}",
   "Move to board": "Flytta till tavlan",
+  "The card goes to the first list and is assigned to you.": "Kortet hamnar i första listan och tilldelas dig.",
+  "Card to move": "Kort att flytta",
 
   // Issue types
   "Task": "Uppgift",
