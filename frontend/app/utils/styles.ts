@@ -114,7 +114,7 @@ export const PASSWORD_TOGGLE_CLASS =
 export const TABLE_WRAPPER_CLASS =
   "overflow-hidden rounded-lg bg-white shadow-[0_1px_1px_rgba(9,30,66,0.25),0_0_1px_rgba(9,30,66,0.31)]";
 
-// Icon button in a table row (Users, Issue types): edit, delete, log out
+// Icon button in a table row (Users, Issue types, Backlog): edit, delete, log out
 export const TABLE_ACTION_CLASS =
   "rounded-[3px] p-1.5 text-jira-secondary hover:bg-jira-neutral disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
 // The table head has the same background as the navbar's top row (bg-gray-600), with white text
