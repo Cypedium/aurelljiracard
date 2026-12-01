@@ -22,13 +22,15 @@ type Props = {
   children?: ReactNode;
   // Defaults to "Delete"
   confirmLabel?: ReactNode;
+  // Defaults to "destructive"; "default" for a non-destructive action (e.g. create)
+  confirmVariant?: 'destructive' | 'default';
   confirmDisabled?: boolean;
   onConfirm: () => void;
   // false: the caller closes the dialog itself (e.g. after the server's answer, so an error shows with it open)
   closeOnConfirm?: boolean;
 };
 
-// A destructive confirmation (delete, turn on read-only). Radix handles focus, Escape and scroll lock
+// A confirmation, destructive by default (delete, turn on read-only). Radix handles focus, Escape and scroll lock
 export default function ConfirmDialog({
   open,
   onClose,
@@ -37,6 +39,7 @@ export default function ConfirmDialog({
   descriptionClassName,
   children,
   confirmLabel,
+  confirmVariant = 'destructive',
   confirmDisabled = false,
   onConfirm,
   closeOnConfirm = true,
@@ -53,7 +56,7 @@ export default function ConfirmDialog({
         <AlertDialogFooter>
           <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
           <AlertDialogAction
-            variant="destructive"
+            variant={confirmVariant}
             disabled={confirmDisabled}
             onClick={(e) => {
               if (!closeOnConfirm) e.preventDefault();

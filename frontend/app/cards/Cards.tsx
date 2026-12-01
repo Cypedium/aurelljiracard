@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import { ResponsiveGridLayout, useContainerWidth } from "react-grid-layout";
 import { useCardDrag } from "./useCardDrag";
 import { useListDrag } from "./useListDrag";
@@ -9,11 +9,11 @@ import { useCollapsedLists } from "./useCollapsedLists";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { useColumnActions } from "./useColumnActions";
 import { useBoards } from "../hooks/useBoards";
-import AddListForm from "./board/AddListForm";
 import BoardCard from "./board/BoardCard";
 import BoardSkeleton from "./board/BoardSkeleton";
 import { CardFormDialog, DeleteCardDialog } from "./board/CardDialogs";
 import CollapsedListStrip from "./board/CollapsedListStrip";
+import CreateListDialog from "./board/CreateListDialog";
 import DeleteListDialog from "./board/DeleteListDialog";
 import ListBackgrounds from "./board/ListBackgrounds";
 import ListDragPreview from "./board/ListDragPreview";
@@ -22,7 +22,6 @@ import {
   CardPosition,
   CARDS_TOP,
   COLLAPSED_LIST_MAX_HEIGHT,
-  EXPANDED_SPAN,
   GRID_MARGIN,
   MOBILE_GUTTER,
   ROW_HEIGHT,
@@ -102,11 +101,6 @@ function BoardView({ boardId, admin }: { boardId: string; admin: boolean }) {
   const canDragCards = isOn("editCard") && canWrite;
 
   useBoardActionHandlers({ admin, firstListKey: headers[0]?.key ?? null, setCreatingIn, setAddingList, setDeletingList });
-  // The form sits at the end of the board: scroll there once it has rendered
-  useEffect(() => {
-    const board = boardScrollRef.current;
-    if (admin && addingList && board) board.scrollTo({ left: board.scrollWidth, behavior: "smooth" });
-  }, [admin, addingList]);
 
   // Admin: a list dragged by its header follows the mouse (tilted). While it is dragged the board is shown in the new
   // order (boardHeaders): the other lists and their cards move aside and the lifted list's slot
@@ -139,13 +133,8 @@ function BoardView({ boardId, admin }: { boardId: string; admin: boolean }) {
   const { visible: visibleLayout, hidden: hiddenLayout } = splitByCollapsed(boardHeaders, gridLayout, collapsed);
   const visibleIds = new Set(visibleLayout.map((l) => l.i));
 
-  // Hidden lists become narrow strips; the grid counts in units instead of columns.
-  // The form for a new list (the navbar's "Create column") gets room at the end while it is open
-  const showAddList = admin && addingList;
-  const columns = useMemo(
-    () => boardColumns(boardHeaders, collapsed, showAddList ? EXPANDED_SPAN : 0),
-    [boardHeaders, collapsed, showAddList],
-  );
+  // Hidden lists become narrow strips; the grid counts in units instead of columns
+  const columns = useMemo(() => boardColumns(boardHeaders, collapsed), [boardHeaders, collapsed]);
   // Grid positions (units) → saved positions (columns), plus the cards in hidden lists
   const saveOrder = (currentLayout: readonly CardPosition[]) =>
     persistLayout({
@@ -248,8 +237,6 @@ function BoardView({ boardId, admin }: { boardId: string; admin: boolean }) {
                 />
               );
             })}
-
-            {showAddList && <AddListForm onClose={() => setAddingList(false)} onSubmit={addList} />}
           </div>
 
           {boardLoading && <BoardSkeleton headers={boardHeaders} columns={columns} gridStyle={columnGrid} />}
@@ -323,6 +310,10 @@ function BoardView({ boardId, admin }: { boardId: string; admin: boolean }) {
       />
 
       <DeleteCardDialog card={deletingCard} onClose={() => setDeletingCard(null)} onConfirm={removeCard} />
+
+      {admin && (
+        <CreateListDialog open={addingList} onClose={() => setAddingList(false)} onConfirm={addList} />
+      )}
 
       {admin && (
         <DeleteListDialog
