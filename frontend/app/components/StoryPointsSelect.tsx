@@ -1,5 +1,5 @@
 'use client';
-import { PRIORITIES } from '../utils/cardForm';
+import { STORY_POINTS } from '../utils/cardForm';
 import { Button } from './ui/button';
 
 type Props = {
@@ -9,11 +9,11 @@ type Props = {
   label: string;
 };
 
-// The card's priority (1-5) as round buttons; the picked one is blue
-export default function PrioritySelect({ value, onChange, label }: Props) {
+// The card's story points (1-5) as round buttons; the picked one is blue
+export default function StoryPointsSelect({ value, onChange, label }: Props) {
   return (
     <div className="flex gap-2" role="group" aria-label={label}>
-      {PRIORITIES.map((p) => (
+      {STORY_POINTS.map((p) => (
         <Button
           key={p}
           type="button"

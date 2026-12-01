@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { BACKLOG_STATUS } from "../../app/utils/backlog";
 import { DEFAULT_HEADERS, HEADER_TITLE_MAX_LENGTH } from "../../app/utils/boardLayout";
-import { COMMENT_MAX_LENGTH, PRIORITIES, PRODUCT_ID_MAX_LENGTH, PRODUCT_ID_PATTERN, cardFormSchema } from "../../app/utils/cardForm";
+import { COMMENT_MAX_LENGTH, STORY_POINTS, PRODUCT_ID_MAX_LENGTH, PRODUCT_ID_PATTERN, cardFormSchema } from "../../app/utils/cardForm";
 import {
   DEFAULT_CARD_TYPE,
   DEFAULT_ISSUE_TYPES,
@@ -52,7 +52,7 @@ describe("shared contract (shared/contract.json)", () => {
     expect(EMAIL_MAX_LENGTH).toBe(limits.emailMax);
     expect(MIN_PASSWORD_LENGTH).toBe(limits.passwordMin);
     expect(MAX_PASSWORD_LENGTH).toBe(limits.passwordMax);
-    expect([PRIORITIES[0], PRIORITIES[PRIORITIES.length - 1]]).toEqual([limits.ratingMin, limits.ratingMax]);
+    expect([STORY_POINTS[0], STORY_POINTS[STORY_POINTS.length - 1]]).toEqual([limits.ratingMin, limits.ratingMax]);
     const rating = cardFormSchema.shape.rating;
     expect(rating.safeParse(limits.ratingMin).success).toBe(true);
     expect(rating.safeParse(limits.ratingMax).success).toBe(true);

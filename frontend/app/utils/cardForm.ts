@@ -9,7 +9,7 @@ import { msg } from "./i18n";
 leoProfanity.loadDictionary();
 leoProfanity.loadDictionary("sv");
 
-export const PRIORITIES = [1, 2, 3, 4, 5];
+export const STORY_POINTS = [1, 2, 3, 4, 5];
 
 // The same limits and messages as the backend (server-java CardRequest)
 export const COMMENT_MAX_LENGTH = 2000;

@@ -17,7 +17,7 @@ public class Card {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    // 1-5; "Priority" in the form, estimate pill on the board
+    // 1-5; story points ("Story points" in the backlog), estimate pill on the board
     @Column(nullable = false)
     private int rating;
 

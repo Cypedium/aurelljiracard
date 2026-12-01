@@ -179,8 +179,8 @@ export const SV: Record<string, string> = {
   "{key} moved to the board and assigned to you.": "{key} flyttades till tavlan och tilldelades dig.",
   "The backlog is empty.": "Backloggen är tom.",
   "Key": "Nyckel",
-  "Priority": "Prioritet",
-  "Priority: {rating}/5": "Prioritet: {rating}/5",
+  "Story points": "Storypoäng",
+  "Story points: {rating}/5": "Storypoäng: {rating}/5",
   "Reporter": "Rapportör",
   "Actions": "Åtgärder",
   "Created by {username}": "Skapad av {username}",
@@ -268,8 +268,8 @@ export const SV: Record<string, string> = {
     "En gratis tavla för dina att göra-saker och projekt. Lika enkel som en att göra-lista, med verktygen du känner igen från Jira.",
   "Boards with your own lists: add, rename, colour, reorder and hide them":
     "Tavlor med egna listor: lägg till, byt namn, färglägg, sortera om och dölj dem",
-  "Cards with issue keys, priority, assignee and issue types like Task, Bug and Story":
-    "Kort med ärendenycklar, prioritet, tilldelad och ärendetyper som Uppgift, Bugg och Berättelse",
+  "Cards with issue keys, story points, assignee and issue types like Task, Bug and Story":
+    "Kort med ärendenycklar, storypoäng, tilldelad och ärendetyper som Uppgift, Bugg och Berättelse",
   "A backlog for work that is not planned yet": "En backlogg för arbete som inte är planerat än",
   "Invite others with a link and work on the same board together":
     "Bjud in andra med en länk och arbeta tillsammans på samma tavla",

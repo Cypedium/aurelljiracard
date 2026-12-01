@@ -22,7 +22,7 @@ import { BACKLOG_STATUS, type AnyCardStatus } from '../../utils/backlog';
 import type { CardStatus } from '../../utils/boardLayout';
 import IssueTypeSelect from '../../components/IssueTypeSelect';
 import ListSelect from '../../components/ListSelect';
-import PrioritySelect from '../../components/PrioritySelect';
+import StoryPointsSelect from '../../components/StoryPointsSelect';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '../../components/ui/form';
 import { Input } from '../../components/ui/input';
 import SummaryEditor from '../../components/SummaryEditor';
@@ -168,7 +168,7 @@ export default function Card({ card, onSaved, onCancel, status, onCreated }: Car
             <FormItem className={FORM_ITEM_CLASS}>
               <FormLabel className={LABEL_CLASS}>{t('Time tracking')} {required}</FormLabel>
               <FormControl>
-                <PrioritySelect value={field.value} onChange={field.onChange} label={t('Time tracking')} />
+                <StoryPointsSelect value={field.value} onChange={field.onChange} label={t('Time tracking')} />
               </FormControl>
               <FormMessage className={FIELD_ERROR_CLASS} />
             </FormItem>

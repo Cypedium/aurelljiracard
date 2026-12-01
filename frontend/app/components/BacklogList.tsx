@@ -123,7 +123,7 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
             <tr>
               <th scope="col" className={TH_CLASS}>{t('Key')}</th>
               <th scope="col" className={TH_CLASS}>{t('Summary')}</th>
-              <th scope="col" className={`${TH_CLASS} text-center`}>{t('Priority')}</th>
+              <th scope="col" className={`${TH_CLASS} text-center`}>{t('Story points')}</th>
               <th scope="col" className={`${TH_CLASS} max-[480px]:hidden`}>{t('Created')}</th>
               <th scope="col" className={`${TH_CLASS} text-center max-[480px]:hidden`}>{t('Reporter')}</th>
               <th scope="col" className={TH_CLASS}>
@@ -146,7 +146,7 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
                 <td className={`${TD_CLASS} text-center`}>
                   <span
                     className="inline-block min-w-5 rounded-full bg-jira-neutral px-1.5 text-center text-xs/4"
-                    title={t('Priority: {rating}/5', { rating: card.rating })}
+                    title={t('Story points: {rating}/5', { rating: card.rating })}
                   >
                     {card.rating}
                   </span>
