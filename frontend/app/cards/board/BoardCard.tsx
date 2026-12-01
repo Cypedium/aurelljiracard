@@ -55,7 +55,7 @@ export default function BoardCard({ card, canEdit, canDelete, onEdit, onDelete }
     >
       <span
         className="min-w-5 shrink-0 rounded-full bg-jira-neutral px-1.5 text-center text-xs/4"
-        title={t("Time tracking: {rating}/5", { rating: card.rating })}
+        title={t("Story points: {rating}/5", { rating: card.rating })}
       >
         {card.rating}
       </span>

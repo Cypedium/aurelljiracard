@@ -142,7 +142,6 @@ export const SV: Record<string, string> = {
   "Cancel": "Avbryt",
   "Save": "Spara",
   "Create": "Skapa",
-  "Time tracking: {rating}/5": "Tidsuppskattning: {rating}/5",
   "Assignee: {assignee}": "Tilldelad: {assignee}",
   "Required fields are marked with an asterisk": "Obligatoriska fält är markerade med en asterisk",
   "Issue type": "Ärendetyp",
@@ -153,7 +152,6 @@ export const SV: Record<string, string> = {
   "What needs to be done?": "Vad behöver göras?",
   "Issue key": "Ärendenyckel",
   "e.g. MA-100": "t.ex. MA-100",
-  "Time tracking": "Tidsuppskattning",
   "Created": "Skapad",
   "New card": "Nytt kort",
   "From backlog": "Från backloggen",
@@ -179,8 +177,8 @@ export const SV: Record<string, string> = {
   "{key} moved to the board and assigned to you.": "{key} flyttades till tavlan och tilldelades dig.",
   "The backlog is empty.": "Backloggen är tom.",
   "Key": "Nyckel",
-  "Priority": "Prioritet",
-  "Priority: {rating}/5": "Prioritet: {rating}/5",
+  "Story points": "Storypoäng",
+  "Story points: {rating}/5": "Storypoäng: {rating}/5",
   "Reporter": "Rapportör",
   "Actions": "Åtgärder",
   "Created by {username}": "Skapad av {username}",
@@ -268,8 +266,8 @@ export const SV: Record<string, string> = {
     "En gratis tavla för dina att göra-saker och projekt. Lika enkel som en att göra-lista, med verktygen du känner igen från Jira.",
   "Boards with your own lists: add, rename, colour, reorder and hide them":
     "Tavlor med egna listor: lägg till, byt namn, färglägg, sortera om och dölj dem",
-  "Cards with issue keys, priority, assignee and issue types like Task, Bug and Story":
-    "Kort med ärendenycklar, prioritet, tilldelad och ärendetyper som Uppgift, Bugg och Berättelse",
+  "Cards with issue keys, story points, assignee and issue types like Task, Bug and Story":
+    "Kort med ärendenycklar, storypoäng, tilldelad och ärendetyper som Uppgift, Bugg och Berättelse",
   "A backlog for work that is not planned yet": "En backlogg för arbete som inte är planerat än",
   "Invite others with a link and work on the same board together":
     "Bjud in andra med en länk och arbeta tillsammans på samma tavla",
@@ -449,7 +447,7 @@ export const SV: Record<string, string> = {
   "The saved colour keeps applying": "Den sparade färgen gäller fortfarande",
 
   // Validation messages (the frontend's; the same text as the backend's where both check)
-  "Please select a time tracking 1 to 5.": "Välj en tidsuppskattning 1 till 5.",
+  "Please select story points 1 to 5.": "Välj storypoäng 1 till 5.",
   "Your text contains inappropriate language. Please remove it and try again.":
     "Din text innehåller olämpligt språk. Ta bort det och försök igen.",
   "Please select an issue type.": "Välj en ärendetyp.",

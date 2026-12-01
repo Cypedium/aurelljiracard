@@ -56,7 +56,7 @@ public class CardController {
     }
 
     /**
-     * Every member may edit any card: priority, summary, issue key and type. Status changes go through
+     * Every member may edit any card: story points, summary, issue key and type. Status changes go through
      * PATCH …/status; author and date never change. A card on another board is 404 "Card not found.".
      */
     @RequiresFeature(Feature.EDIT_CARD)

@@ -6,7 +6,7 @@ import { msg } from '../utils/i18n';
 // What you can do in the app; shown in the welcome text
 const FEATURES = [
   msg('Boards with your own lists: add, rename, colour, reorder and hide them'),
-  msg('Cards with issue keys, priority, assignee and issue types like Task, Bug and Story'),
+  msg('Cards with issue keys, story points, assignee and issue types like Task, Bug and Story'),
   msg('A backlog for work that is not planned yet'),
   msg('Invite others with a link and work on the same board together'),
 ];

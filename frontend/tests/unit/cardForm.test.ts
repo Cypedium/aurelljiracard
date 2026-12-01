@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { COMMENT_MAX_LENGTH, PRIORITIES, PRODUCT_ID_MAX_LENGTH, cardFormSchema, cardToFormValues, formListKey, takenIssueKeys } from "../../app/utils/cardForm";
+import { COMMENT_MAX_LENGTH, STORY_POINTS, PRODUCT_ID_MAX_LENGTH, cardFormSchema, cardToFormValues, formListKey, takenIssueKeys } from "../../app/utils/cardForm";
 
 const valid = { type: "task", comment: "Fix the login page", productId: "AGB-12", rating: 3 };
 
@@ -15,8 +15,8 @@ describe("cardFormSchema", () => {
     expect(result.success && result.data.comment).toBe("Fix it");
   });
 
-  it("requires a priority", () => {
-    expect(firstError({ ...valid, rating: 0 })).toBe("Please select a time tracking 1 to 5.");
+  it("requires story points", () => {
+    expect(firstError({ ...valid, rating: 0 })).toBe("Please select story points 1 to 5.");
   });
 
   it.each([
@@ -52,9 +52,9 @@ describe("cardFormSchema", () => {
   });
 });
 
-describe("PRIORITIES", () => {
+describe("STORY_POINTS", () => {
   it("is 1 to 5", () => {
-    expect(PRIORITIES).toEqual([1, 2, 3, 4, 5]);
+    expect(STORY_POINTS).toEqual([1, 2, 3, 4, 5]);
   });
 });
 
