@@ -17,7 +17,7 @@ export const COMMENT_MAX_LENGTH = 2000;
 export const PRODUCT_ID_MAX_LENGTH = 6;
 export const PRODUCT_ID_PATTERN = /^[A-Za-z]+-[0-9]+$/;
 export const PRODUCT_ID_MESSAGE = `Issue key must look like MA-100: letters, a hyphen and digits (max ${PRODUCT_ID_MAX_LENGTH} characters).`;
-const RATING_MESSAGE = msg("Please select a time tracking 1 to 5.");
+const RATING_MESSAGE = msg("Please select story points 1 to 5.");
 const PROFANITY_MESSAGE = msg("Your text contains inappropriate language. Please remove it and try again.");
 const isClean = (text: string) => !leoProfanity.check(text);
 

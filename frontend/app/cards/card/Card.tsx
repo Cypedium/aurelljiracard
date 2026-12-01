@@ -166,9 +166,9 @@ export default function Card({ card, onSaved, onCancel, status, onCreated }: Car
           name="rating"
           render={({ field }) => (
             <FormItem className={FORM_ITEM_CLASS}>
-              <FormLabel className={LABEL_CLASS}>{t('Time tracking')} {required}</FormLabel>
+              <FormLabel className={LABEL_CLASS}>{t('Story points')} {required}</FormLabel>
               <FormControl>
-                <StoryPointsSelect value={field.value} onChange={field.onChange} label={t('Time tracking')} />
+                <StoryPointsSelect value={field.value} onChange={field.onChange} label={t('Story points')} />
               </FormControl>
               <FormMessage className={FIELD_ERROR_CLASS} />
             </FormItem>

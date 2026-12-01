@@ -142,7 +142,6 @@ export const SV: Record<string, string> = {
   "Cancel": "Avbryt",
   "Save": "Spara",
   "Create": "Skapa",
-  "Time tracking: {rating}/5": "Tidsuppskattning: {rating}/5",
   "Assignee: {assignee}": "Tilldelad: {assignee}",
   "Required fields are marked with an asterisk": "Obligatoriska fält är markerade med en asterisk",
   "Issue type": "Ärendetyp",
@@ -153,7 +152,6 @@ export const SV: Record<string, string> = {
   "What needs to be done?": "Vad behöver göras?",
   "Issue key": "Ärendenyckel",
   "e.g. MA-100": "t.ex. MA-100",
-  "Time tracking": "Tidsuppskattning",
   "Created": "Skapad",
   "New card": "Nytt kort",
   "From backlog": "Från backloggen",
@@ -449,7 +447,7 @@ export const SV: Record<string, string> = {
   "The saved colour keeps applying": "Den sparade färgen gäller fortfarande",
 
   // Validation messages (the frontend's; the same text as the backend's where both check)
-  "Please select a time tracking 1 to 5.": "Välj en tidsuppskattning 1 till 5.",
+  "Please select story points 1 to 5.": "Välj storypoäng 1 till 5.",
   "Your text contains inappropriate language. Please remove it and try again.":
     "Din text innehåller olämpligt språk. Ta bort det och försök igen.",
   "Please select an issue type.": "Välj en ärendetyp.",
