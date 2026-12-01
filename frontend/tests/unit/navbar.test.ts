@@ -39,8 +39,13 @@ describe("navSubActions", () => {
     expect(actions({ hasBoard: false })).toEqual([BOARD_ACTIONS.createCard]);
   });
 
-  it("backlog: create card only", () => {
-    expect(actions({ pathname: ROUTES.backlog, boardAdmin: true })).toEqual([BOARD_ACTIONS.createCard]);
+  it("backlog: create card, then move to board", () => {
+    expect(actions({ pathname: ROUTES.backlog, boardAdmin: true })).toEqual([BOARD_ACTIONS.createCard, BOARD_ACTIONS.moveToBoard]);
+    expect(actions({ pathname: ROUTES.backlog })).toEqual([BOARD_ACTIONS.createCard, BOARD_ACTIONS.moveToBoard]);
+  });
+
+  it("backlog: move to board is hidden when editing cards is switched off", () => {
+    expect(actions({ pathname: ROUTES.backlog, isOn: (key) => key !== "editCard" })).toEqual([BOARD_ACTIONS.createCard]);
   });
 
   it("issue types: create issue type, for the board admin only", () => {

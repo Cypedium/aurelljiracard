@@ -96,6 +96,8 @@ export const featureChangedLabel = (
 // The navbar's buttons → their switch
 export const BOARD_ACTION_FEATURES: Record<BoardAction, FeatureKey> = {
   [BOARD_ACTIONS.createCard]: "createCard",
+  // Moving a card to the board changes its status
+  [BOARD_ACTIONS.moveToBoard]: "editCard",
   [BOARD_ACTIONS.createColumn]: "createColumn",
   [BOARD_ACTIONS.deleteColumn]: "deleteColumn",
   [BOARD_ACTIONS.shareBoard]: "shareBoard",

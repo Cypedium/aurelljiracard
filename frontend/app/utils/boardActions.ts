@@ -1,8 +1,10 @@
-// The navbar's buttons ("Create card", "Delete column", "Create column", "Create Issue type") ask the page (the board, the backlog
+// The navbar's buttons ("Create card", "Move to board", "Delete column", "Create column", "Create Issue type") ask the page (the board, the backlog
 // or Issue types) to open its forms.
 // The navbar and the page are separate components, so they talk through a shared EventTarget
 export const BOARD_ACTIONS = {
   createCard: "create-card",
+  // The backlog: pick a card and move it to the board
+  moveToBoard: "move-to-board",
   createColumn: "create-column",
   deleteColumn: "delete-column",
   createIssueType: "create-issue-type",
