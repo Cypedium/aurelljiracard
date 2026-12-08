@@ -10,14 +10,14 @@ primary_region = "arn"
   NEXT_PUBLIC_GOOGLE_CLIENT_ID = "145599098308-6ha337ja2suppeeus3ila1n8odubl7k5.apps.googleusercontent.com"
 
 [http_service]
-  #auto_stop_machines = false
-  #auto_start_machines = true
-  #min_machines_running = 1
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
   internal_port = 3000
   force_https = true
-  auto_stop_machines = "stop"
-  auto_start_machines = true
-  min_machines_running = 0
+  #auto_stop_machines = "stop"
+  #auto_start_machines = true
+  #min_machines_running = 0
   processes = ["app"]
 
 [[vm]]

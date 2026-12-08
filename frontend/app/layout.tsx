@@ -4,8 +4,8 @@ import ClientLayout from "./client-layout";
 import "./root.css";
 
 export const metadata: Metadata = {
-  title: "Aurell Jira Board",
-  description: "Generated for the jira board application",
+  title: "Aurell Todo",
+  description: "Generated for the todo application",
 };
 
 export default function RootLayout({
