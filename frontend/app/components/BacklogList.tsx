@@ -123,10 +123,17 @@ export default function BacklogList({ refreshKey = 0, onMoved }: BacklogListProp
             <tr>
               <th scope="col" className={TH_CLASS}>{t('Key')}</th>
               <th scope="col" className={TH_CLASS}>{t('Summary')}</th>
-              <th scope="col" className={`${TH_CLASS} text-center`}>{t('Story points')}</th>
+              {/* Phones: "SP" (the full name for screen readers and as a tooltip), so the Actions column fits */}
+              <th scope="col" className={`${TH_CLASS} text-center`} title={t('Story points')}>
+                <span className="sm:hidden" aria-hidden>{t('SP')}</span>
+                <span className="max-sm:sr-only">{t('Story points')}</span>
+              </th>
               <th scope="col" className={`${TH_CLASS} max-[480px]:hidden`}>{t('Created')}</th>
               <th scope="col" className={`${TH_CLASS} text-center max-[480px]:hidden`}>{t('Reporter')}</th>
-              <th scope="col" className={`${TH_CLASS} text-right`}>{t('Actions')}</th>
+              <th scope="col" className={`${TH_CLASS} text-right`}>
+                {/* Hidden on phones (kept for screen readers): the buttons explain themselves */}
+                <span className="max-sm:sr-only">{t('Actions')}</span>
+              </th>
             </tr>
           </thead>
           <tbody>

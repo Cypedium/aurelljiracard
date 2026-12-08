@@ -119,8 +119,9 @@ export const TABLE_ACTION_CLASS =
   "rounded-[3px] p-1.5 text-jira-secondary hover:bg-jira-neutral disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
 // The table head has the same background as the navbar's top row (bg-gray-600), with white text
 export const TABLE_THEAD_CLASS = "bg-gray-600";
-export const TABLE_HEAD_CLASS = "px-4 py-2 text-left text-xs font-semibold uppercase tracking-wide text-white";
-export const TABLE_CELL_CLASS = "px-4 py-3";
+export const TABLE_HEAD_CLASS = "px-4 py-2 max-sm:px-2 text-left text-xs font-semibold uppercase tracking-wide text-white";
+// Less side padding on phones, so the Actions column fits
+export const TABLE_CELL_CLASS = "px-4 py-3 max-sm:px-2";
 export const TABLE_ROW_CLASS = "border-b border-jira-neutral last:border-b-0 hover:bg-jira-hover";
 
 // The navbar's board switcher (open list): same theme as the navbar (the row below, the navbar's text colour).

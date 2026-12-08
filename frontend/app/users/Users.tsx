@@ -81,7 +81,10 @@ export default function Users() {
               <th scope="col" className={TH_CLASS}>{t('User')}</th>
               <th scope="col" className={TH_CLASS}>{t('Role')}</th>
               <th scope="col" className={`${TH_CLASS} max-sm:hidden`}>{t('Status')}</th>
-              <th scope="col" className={`${TH_CLASS} text-right`}>{t('Actions')}</th>
+              <th scope="col" className={`${TH_CLASS} text-right`}>
+                {/* Hidden on phones (kept for screen readers): the buttons explain themselves */}
+                <span className="max-sm:sr-only">{t('Actions')}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -91,7 +94,8 @@ export default function Users() {
 
               return (
                 <tr key={user._id} className={TABLE_ROW_CLASS}>
-                  <td className={TD_CLASS}>
+                  {/* Takes the width the other columns leave; a long name is cut off with … */}
+                  <td className={`${TD_CLASS} w-full max-w-0`}>
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar username={user.username} size="md" />
                       {/* Green dot = logged in now */}

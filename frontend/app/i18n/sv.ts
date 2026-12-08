@@ -178,6 +178,7 @@ export const SV: Record<string, string> = {
   "The backlog is empty.": "Backloggen är tom.",
   "Key": "Nyckel",
   "Story points": "Storypoäng",
+  "SP": "SP",
   "Story points: {rating}/5": "Storypoäng: {rating}/5",
   "Reporter": "Rapportör",
   "Actions": "Åtgärder",
